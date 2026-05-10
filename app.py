@@ -817,6 +817,7 @@ with tab_bench:
         pct_rows = {"Cumulative Return", "CAGR", "Annualized Volatility",
                     "Max Drawdown", "VaR (95%)"}
         formatted = comp_df.copy()
+        formatted = formatted.astype(object)
         for idx in formatted.index:
             if idx in pct_rows:
                 formatted.loc[idx] = formatted.loc[idx].apply(
